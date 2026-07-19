@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-cream text-dark font-sans antialiased;
+  }
+  .dark body {
+    @apply bg-[#1E1A16] text-cream;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+  ::selection {
+    @apply bg-accent text-dark;
+  }
+  *:focus-visible {
+    outline: 2px solid #8B5E3C;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-warm text-cream font-semibold px-6 py-3 shadow-card transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border-2 border-primary text-primary font-semibold px-6 py-3 transition-colors duration-200 hover:bg-primary hover:text-cream disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .card {
+    @apply bg-white dark:bg-[#2A2420] rounded-xl2 shadow-soft border border-black/5 dark:border-white/5;
+  }
+  .input-field {
+    @apply w-full rounded-xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#241F1B] px-4 py-2.5 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors;
+  }
+  .glass {
+    @apply backdrop-blur-xl bg-white/60 dark:bg-dark/60 border border-white/40 dark:border-white/10;
+  }
+}
